@@ -4,11 +4,12 @@ from routes.auth import router as auth_router
 from routes.staff import router as staff_router
 
 app = FastAPI(title="ShopSphere API")
-app.add_middleware(CORSMiddleware, allow_origins=["*"],
-                   allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
+)
 app.include_router(auth_router)
 app.include_router(staff_router)
-
+  
 @app.get("/")
 def root():
     return {"message": "Shopsphere API is running"}
